@@ -97,7 +97,7 @@ stop_if_running "chisel"
 nohup "$BIN_DIR/mihomo" -d "$MIHOMO_HOME" -f "$MIHOMO_HOME/config.yaml" > "$LOG_DIR/mihomo.log" 2>&1 &
 echo $! > "$RUNTIME_DIR/mihomo.pid"
 
-nohup "$BIN_DIR/chisel" server --port "$CHISEL_PORT" --auth "$CHISEL_AUTH" > "$LOG_DIR/chisel.log" 2>&1 &
+nohup "$BIN_DIR/chisel" server --socks5 --port "$CHISEL_PORT" --auth "$CHISEL_AUTH" > "$LOG_DIR/chisel.log" 2>&1 &
 echo $! > "$RUNTIME_DIR/chisel.pid"
 
 if [[ -n "${CODESPACE_NAME:-}" ]]; then
